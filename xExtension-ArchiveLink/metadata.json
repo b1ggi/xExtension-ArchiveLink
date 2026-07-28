@@ -1,0 +1,8 @@
+{
+	"name": "ArchiveLink",
+	"author": "self",
+	"description": "Fügt Artikeln ausgewählter Paywall-Domains einen archive.ph-Link (neuester Snapshot) an den Anfang des Inhalts hinzu.",
+	"version": "1.0.0",
+	"entrypoint": "ArchiveLink",
+	"type": "user"
+}

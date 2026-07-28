@@ -1,0 +1,30 @@
+<?php declare(strict_types=1); /** @var ArchiveLinkExtension $this */ ?>
+<form action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" method="post">
+	<input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>" />
+
+	<div class="form-group">
+		<label class="group-name" for="archivelink_mirror">Archiv-Domain</label>
+		<div class="group-controls">
+			<select name="archivelink_mirror" id="archivelink_mirror">
+				<?php foreach (ArchiveLinkExtension::MIRRORS as $mirror): ?>
+				<option value="<?= $mirror ?>"<?= $mirror === $this->mirror() ? ' selected="selected"' : '' ?>><?= $mirror ?></option>
+				<?php endforeach; ?>
+			</select>
+			<p class="help">Alle Domains gehören zu archive.today und zeigen auf denselben Snapshot-Bestand. Die Auswahl bestimmt nur, welche Domain in den eingefügten Links verwendet wird.</p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="group-name" for="archivelink_domains">Paywall-Domains</label>
+		<div class="group-controls">
+			<textarea name="archivelink_domains" id="archivelink_domains" rows="8" cols="40"><?= htmlspecialchars(implode("\n", $this->domains()), ENT_NOQUOTES, 'UTF-8') ?></textarea>
+			<p class="help">Eine Domain pro Zeile (z.&nbsp;B. <code>zeit.de</code>). Subdomains werden automatisch mit erfasst. Vollständige URLs und „www.“ werden beim Speichern bereinigt. Der Archiv-Link wird nur bei Artikeln dieser Domains eingefügt — und nur bei Artikeln, die nach dem Speichern neu abgerufen werden.</p>
+		</div>
+	</div>
+
+	<div class="form-group form-actions">
+		<div class="group-controls">
+			<button type="submit" class="btn btn-important"><?= _t('gen.action.submit') ?></button>
+		</div>
+	</div>
+</form>
